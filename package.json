@@ -9,18 +9,36 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/deepseek": "^1.1.27",
+    "@langchain/langgraph": "^1.7.7",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "deepagents": "^1.17.1",
+    "langchain": "^1.6.10",
+    "lucide-react": "^1.88.0",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@serwist/next": "^9.6.0",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^20.19.43",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "serwist": "^9.6.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }

@@ -1,0 +1,35 @@
+self.addEventListener("install", (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open("splitwise-shell-v1").then((cache) =>
+      cache.addAll(["/friends", "/groups", "/activity", "/chat", "/add-expense"]),
+    ),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
+
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const network = fetch(req)
+        .then((res) => {
+          if (res.ok && (url.pathname.match(/\.(js|css|png|svg|ico|woff2?)$/) || url.pathname === "/manifest.webmanifest")) {
+            const copy = res.clone();
+            caches.open("splitwise-assets-v1").then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
+    }),
+  );
+});
