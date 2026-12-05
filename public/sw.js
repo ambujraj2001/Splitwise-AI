@@ -1,14 +1,25 @@
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open("splitwise-shell-v1").then((cache) =>
+    caches.open("splitwise-shell-v2").then((cache) =>
       cache.addAll(["/friends", "/groups", "/activity", "/chat", "/add-expense"]),
     ),
   );
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith("splitwise-") && key.endsWith("-v1"))
+            .map((key) => caches.delete(key)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  );
 });
 
 self.addEventListener("fetch", (event) => {
@@ -24,7 +35,7 @@ self.addEventListener("fetch", (event) => {
         .then((res) => {
           if (res.ok && (url.pathname.match(/\.(js|css|png|svg|ico|woff2?)$/) || url.pathname === "/manifest.webmanifest")) {
             const copy = res.clone();
-            caches.open("splitwise-assets-v1").then((cache) => cache.put(req, copy));
+            caches.open("splitwise-assets-v2").then((cache) => cache.put(req, copy));
           }
           return res;
         })

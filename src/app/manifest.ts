@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Split expenses with friends — with a fast AI assistant.",
     start_url: "/chat",
     display: "standalone",
-    background_color: "#ffffff",
+    background_color: "#fbf6ef",
     theme_color: "#e39b2b",
     orientation: "portrait",
     icons: [
