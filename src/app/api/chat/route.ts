@@ -107,9 +107,14 @@ export async function POST(req: Request) {
                 ? msg.content
                 : Array.isArray(msg?.content)
                   ? msg.content
-                      .map((c: { text?: string } | string) =>
-                        typeof c === "string" ? c : c?.text || "",
-                      )
+                      .map((block) => {
+                        if (typeof block === "string") return block;
+                        if (block && typeof block === "object" && "text" in block) {
+                          const text = block.text;
+                          return typeof text === "string" ? text : "";
+                        }
+                        return "";
+                      })
                       .join("")
                   : "";
             if (raw && (name === "add_expense" || raw.includes('"confirm"'))) {
@@ -136,7 +141,8 @@ export async function POST(req: Request) {
             continue;
           }
 
-          const toolCalls = msg?.tool_calls;
+          const toolCalls = (msg as { tool_calls?: { name?: string }[] } | undefined)
+            ?.tool_calls;
           if (Array.isArray(toolCalls) && toolCalls.length) {
             for (const tc of toolCalls) {
               if (!tc?.name) continue;
